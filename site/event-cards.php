@@ -15,7 +15,11 @@ $page = new Page(($_GET['lang'] ?? '') === 'en' ? 'en' : 'de');
 			<div class="h-6"></div>
 		<?php } ?>
 		<div class="mb-2 text-xl">
+		<?php if (!empty($event['url'])) { ?>
+			<a href="<?= $event['url'] ?>" target="_blank" rel="noopener" class="hover:underline"><?= $event['title'] ?></a>
+		<?php } else { ?>
 			<?= $event['title'] ?>
+		<?php } ?>
 		</div>
 		<div class="text-sm min-h-[100px] h-24 transition-all duration-500 ease-in-out overflow-hidden group-hover:h-full"><?= $event['description'] ?></div>
 	</div>

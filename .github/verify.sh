@@ -27,10 +27,6 @@ warn() { WARN=$((WARN+1)); echo "  WARN  $*"; }
 for tool in "$ENGINE" curl; do
 	command -v "$tool" >/dev/null || { echo "missing tool: $tool"; exit 2; }
 done
-if [ ! -f config/.env ]; then
-	echo "== creating config/.env with a random ADMINPASSWORD"
-	echo "ADMINPASSWORD=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)" > config/.env
-fi
 
 echo "== $(date -Is) on $(git rev-parse --abbrev-ref HEAD)@$(git rev-parse --short HEAD)"
 
@@ -46,7 +42,6 @@ $ENGINE rm -f -v "$NAME" >/dev/null 2>&1
 # no mount on /var/www/config: the engine creates an anonymous volume from the
 # image's directory, owned by the PHP user, just like the README suggests
 $ENGINE run -d --name "$NAME" -p "$PORT:8080" \
-	-v "$PWD/config/.env:/var/www/config/.env:ro$([ "$ENGINE" = podman ] && echo ,Z)" \
 	"$IMAGE" || { echo "run failed"; exit 1; }
 
 echo "== wait for readiness"
@@ -130,6 +125,7 @@ expect_status /static/js/bitw.js 200
 has bitw.js '8\.520364'
 has bitw.js 'dataset\.src'
 expect_status /does-not-exist-$$ 404
+expect_status /admin.php 404
 
 echo "== PHP sources are not exposed"
 for path in /Page.php /translations.ini /en/index.php /test.php; do
@@ -147,34 +143,7 @@ while read -r asset; do
 	fi
 done < "$TMP/assets"
 
-echo "== admin"
-expect_status /admin.php 200
-has admin.php 'name="password"'
-code=$(curl -s -o "$TMP/body" -w '%{http_code}' --data-urlencode "password=wrong-$$" "$BASE/admin.php")
-grep -q 'name="password"' "$TMP/body" && [ "$code" = 200 ] \
-	&& pass "wrong password shows login form again" || fail "wrong password -> $code, no login form"
-
-# real password: read silently, passed to curl via stdin (never on argv or in the log)
-pw=$(sed -nE 's/^[[:space:]]*ADMINPASSWORD[[:space:]]*=[[:space:]]*//p' config/.env | head -1 | sed -E 's/^"(.*)"$/\1/; s/^'"'"'(.*)'"'"'$/\1/')
-if [ -n "$pw" ]; then
-	printf '%s' "$pw" | curl -s -o /dev/null -c "$TMP/jar" -b "$TMP/jar" --data-urlencode "password@-" "$BASE/admin.php"
-	curl -s -o "$TMP/body" -b "$TMP/jar" "$BASE/admin.php"
-	if grep -q 'name="verein\[\]"' "$TMP/body"; then
-		pass "login works, calendar form shown"
-		has admin 'value="hackteria"'
-		has admin 'value="uwu"'
-		grep -q 'value="rl"' "$TMP/body" && fail "admin still offers value=\"rl\"" || pass "admin has no rl option"
-	else
-		fail "login with ADMINPASSWORD from config/.env did not show calendar form"
-	fi
-else
-	warn "no ADMINPASSWORD in config/.env, skipped logged-in admin checks"
-fi
-unset pw
-
-echo "== database & logs"
-$ENGINE exec "$NAME" ls -l /var/www/config/events.sqlite3 >/dev/null 2>&1 \
-	&& pass "events.sqlite3 created in config volume" || fail "events.sqlite3 not created"
+echo "== logs"
 $ENGINE logs "$NAME" > "$TMP/logs" 2>&1
 if grep -Ei 'PHP (Fatal|Parse|Warning|Notice|Deprecated)|\[(alert|error)\]' "$TMP/logs"; then
 	fail "errors/warnings in container log (see above)"

@@ -45,7 +45,11 @@ $page = new Page();
 								<div class="h-6"></div>
 							<?php } ?>
 							<div class="mb-2 text-4xl">
+							<?php if (!empty($event['url'])) { ?>
+								<a href="<?= $event['url'] ?>" target="_blank" rel="noopener" class="hover:underline"><?= $event['title'] ?></a>
+							<?php } else { ?>
 								<?= $event['title'] ?>
+							<?php } ?>
 							</div>
 						</div>
 					<?php } ?>
