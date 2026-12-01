@@ -52,14 +52,6 @@
             }
         },
         {
-            "match": {
-                "uri": "/admin.php"
-            },
-            "action": {
-                "pass": "applications/php/admin"
-            }
-        },
-        {
             "action": {
                 "share": "/var/www/public${uri}"
             }
@@ -76,10 +68,6 @@
                 "event-cards": {
                     "root": "/var/www/php/",
                     "script": "event-cards.php"
-                },
-                "admin": {
-                    "root": "/var/www/php/",
-                    "script": "admin.php"
                 }
             },
             "options": {

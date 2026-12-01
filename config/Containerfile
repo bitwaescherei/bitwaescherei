@@ -25,8 +25,7 @@ RUN \
 # Install dependencies
     apk add --upgrade --no-cache \
         freeunit-php85 \
-        php85-pdo_sqlite \
-        php85-session \
+        php85-curl \
     && \
 # Create the writable config & database directory
     mkdir -p /var/www/config && \
@@ -38,7 +37,7 @@ COPY --chown=${UID}:${GID} config/conf.json /var/lib/unit/
 # Both stay owned by root, so the PHP processes can't modify them.
 COPY --from=pages /build/public /var/www/public
 COPY site/static /var/www/public/static
-COPY site/Page.php site/admin.php site/events.php site/event-cards.php config/translations.ini /var/www/php/
+COPY site/Page.php site/events.php site/event-cards.php config/translations.ini /var/www/php/
 
 USER ${UID}:${GID}
 EXPOSE 8080/tcp
