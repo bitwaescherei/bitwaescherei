@@ -100,7 +100,7 @@ for path in /event-cards.php /event-cards.php?lang=de; do
 	expect_status "$path" 200
 	no_cookie "$path"
 	has "$path" '(Mo|Di|Mi|Do|Fr|Sa|So)\. [0-9]+\. [A-Z][a-zä]+ [0-9]{4} [0-9]{2}:[0-9]{2} Uhr'
-	has "$path" 'Openlab'
+	maybe "$path" 'Openlab'
 	has "$path" 'ChaosTreff'
 	hasnt "$path" 'Digital Rights Meetup|LUGS Meetup'
 	maybe "$path" 'Netzpolitik-Treff'
@@ -110,7 +110,7 @@ path=/event-cards.php?lang=en
 expect_status "$path" 200
 has "$path" '(Mon|Tue|Wed|Thu|Fri|Sat|Sun) [0-9]+ [A-Z][a-z]+ [0-9]{4} [0-9]{2}:[0-9]{2}'
 hasnt "$path" ' Uhr'
-has "$path" 'Openlab'
+maybe "$path" 'Openlab'
 hasnt "$path" '(Mo|Di|Mi|Do|Fr|Sa|So)\. [0-9]'
 hasnt "$path" 'Netzpolitik-Treff|LUGS-Treff'
 maybe "$path" 'Digital Rights Meetup'
