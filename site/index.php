@@ -92,10 +92,10 @@ $badge = '<span class="text-xs bg-teal-700 text-gray-100 ring-1 ring-purple-400 
 					<br>
 					<img src="/static/img/logos/ccczh.png" class="m-auto" style="height:80px;">
 				</a>
-				<a href="https://www.lugs.ch/lugs/" target="_blank" rel="noopener noreferrer" class="transition bg-gradient-to-bl from-blue-800 to-purple-800 brightness-100 hover:brightness-50 ring-1 ring-purple-400 rounded p-2">
+				<a href="https://www.lugs.ch/" target="_blank" rel="noopener noreferrer" class="transition bg-gradient-to-bl from-blue-800 to-purple-800 brightness-100 hover:brightness-50 ring-1 ring-purple-400 rounded p-2">
 					<div class="font-weight-bold pt-1">Linux User Group Switzerland (LUGS)</div>
 					<br>
-					<img src="/static/img/logos/lugs.gif" class="m-auto" style="height:80px;">
+					<img src="/static/img/logos/lugs.png" class="m-auto" style="height:80px;">
 				</a>
 				<a href="https://sgmk-ssam.ch/" target="_blank" rel="noopener noreferrer" class="transition bg-gradient-to-bl from-blue-800 to-purple-800 brightness-100 hover:brightness-50 ring-1 ring-purple-400 rounded p-2">
 					<div class="font-weight-bold pt-1">SGMK - MechArtLab</div>
@@ -150,7 +150,7 @@ $badge = '<span class="text-xs bg-teal-700 text-gray-100 ring-1 ring-purple-400 
 						<li><span class="font-bold"><a href="https://uwu-space.ch" target="_blank" rel="noopener noreferrer">UwU-Space</a> - <?= $t['uwu_when'] ?></span><br>
 							We are a Queer Hackspace centered around Zürich. We welcome all autistic sciencing around, from tech to trains and even chemistry. We are primarily English-speaking.
 						</li>
-						<li><span class="font-bold"><a href="https://www.lugs.ch/lugs/" target="_blank" rel="noopener noreferrer"><?= $t['lugs_name'] ?></a> - <?= $t['lugs_when'] ?></span><br>
+						<li><span class="font-bold"><a href="https://www.lugs.ch/" target="_blank" rel="noopener noreferrer"><?= $t['lugs_name'] ?></a> - <?= $t['lugs_when'] ?></span><br>
 							<?= $t['lugs_desc'] ?>
 						</li>
 						<li><span class="font-bold"><a href="https://www.digitale-gesellschaft.ch/" target="_blank" rel="noopener noreferrer"><?= $t['digiges_name'] ?></a> - <?= $t['digiges_when'] ?></span><br>
